@@ -1,4 +1,4 @@
-import type { Category, ProjectType, ReviewItem, Span } from "../shared/types";
+import type { Category, ProjectType, ReviewItem, Span } from "../shared/types.js";
 
 const MONTH = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
 const NUM = "(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)";

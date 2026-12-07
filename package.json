@@ -2,6 +2,7 @@
   "name": "briefready",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "concurrently -n api,web \"tsx watch server/index.ts\" \"vite\"",
     "build": "tsc --noEmit && vite build",
@@ -29,5 +30,8 @@
     "typescript": "^5.5.3",
     "vite": "^5.3.3",
     "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

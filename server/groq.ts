@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CATEGORIES, type Category } from "../shared/types";
+import { CATEGORIES, type Category } from "../shared/types.js";
 
 export class AiUnavailable extends Error {}
 

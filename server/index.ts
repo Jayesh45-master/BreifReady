@@ -2,7 +2,7 @@ import "dotenv/config";
 import express from "express";
 import fs from "node:fs";
 import path from "node:path";
-import { handleReview } from "./handler";
+import { handleReview } from "./handler.js";
 
 const app = express();
 app.use(express.json({ limit: "20kb" }));

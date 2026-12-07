@@ -1,4 +1,4 @@
-import type { Category, ProjectType, ReviewItem } from "./types";
+import type { Category, ProjectType, ReviewItem } from "./types.js";
 
 export interface Field {
   id: string;

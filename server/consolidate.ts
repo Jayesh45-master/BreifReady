@@ -1,5 +1,5 @@
-import type { ReviewItem, Span } from "../shared/types";
-import { numberTokens } from "./verify";
+import type { ReviewItem, Span } from "../shared/types.js";
+import { numberTokens } from "./verify.js";
 
 function overlap(a: Span, b: Span): number {
   const o = Math.max(0, Math.min(a.end, b.end) - Math.max(a.start, b.start));

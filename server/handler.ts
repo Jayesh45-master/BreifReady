@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { MAX_CHARS } from "../shared/types";
-import { runPipeline } from "./pipeline";
+import { MAX_CHARS } from "../shared/types.js";
+import { runPipeline } from "./pipeline.js";
 
 const hits = new Map<string, number[]>();
 const LIMIT = 20;

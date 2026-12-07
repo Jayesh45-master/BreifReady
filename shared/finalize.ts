@@ -1,7 +1,7 @@
-import { checklistFor } from "./checklist";
-import { buildBrief, buildChecklist } from "./brief";
-import { buildQuestions } from "./questions";
-import type { Label, ProjectType, ReviewItem, ReviewResult } from "./types";
+import { checklistFor } from "./checklist.js";
+import { buildBrief, buildChecklist } from "./brief.js";
+import { buildQuestions } from "./questions.js";
+import type { Label, ProjectType, ReviewItem, ReviewResult } from "./types.js";
 
 const RANK: Record<Label, number> = { confirmed: 0, unclear: 1, missing: 2, unverified: 3 };
 

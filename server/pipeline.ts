@@ -1,9 +1,9 @@
-import { finalize } from "../shared/finalize";
-import { MAX_CHARS, type ReviewItem, type ReviewResponse } from "../shared/types";
-import { markConflicts, mergePoints } from "./consolidate";
-import { AiUnavailable, entail, extract, type RawAiItem, type Verdict } from "./groq";
-import { detectProjectType, ruleItems } from "./rules";
-import { verifyItem } from "./verify";
+import { finalize } from "../shared/finalize.js";
+import { MAX_CHARS, type ReviewItem, type ReviewResponse } from "../shared/types.js";
+import { markConflicts, mergePoints } from "./consolidate.js";
+import { AiUnavailable, entail, extract, type RawAiItem, type Verdict } from "./groq.js";
+import { detectProjectType, ruleItems } from "./rules.js";
+import { verifyItem } from "./verify.js";
 
 export interface Deps {
   extract?: (text: string) => Promise<RawAiItem[]>;

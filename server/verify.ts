@@ -1,4 +1,4 @@
-import type { ReviewItem, Span } from "../shared/types";
+import type { ReviewItem, Span } from "../shared/types.js";
 
 export function normalise(text: string): { norm: string; map: number[] } {
   let norm = "";

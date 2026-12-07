@@ -1,4 +1,4 @@
-import type { BriefSection, Category, ChecklistEntry, ReviewItem } from "./types";
+import type { BriefSection, Category, ChecklistEntry, ReviewItem } from "./types.js";
 
 const SECTIONS: { title: string; cats: Category[]; always: boolean }[] = [
   { title: "Deliverable", cats: ["deliverable"], always: true },

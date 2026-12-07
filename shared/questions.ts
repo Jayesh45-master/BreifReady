@@ -1,6 +1,6 @@
-import type { Category, Question, ReviewItem } from "./types";
-import { checklistFor } from "./checklist";
-import type { ProjectType } from "./types";
+import type { Category, Question, ReviewItem } from "./types.js";
+import { checklistFor } from "./checklist.js";
+import type { ProjectType } from "./types.js";
 
 const WEIGHT: Record<Category, number> = {
   deadline: 3, pages: 3, deliverable: 3, feature: 3, content: 3,
