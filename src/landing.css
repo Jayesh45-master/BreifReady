@@ -1,0 +1,4 @@
+/* Landing page layout now uses Tailwind utility classes (see index.html for the CDN config). */
+html {
+  scroll-behavior: smooth;
+}

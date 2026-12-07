@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BriefReady: from a vague client message to a trustworthy brief</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              canvas: "#FFFFFF",
+              subtle: "#F8FAFC",
+              card: "#FFFFFF",
+              ink: "#0F172A",
+              muted: "#475569",
+              border: "#E2E8F0",
+              accent: "#1D4ED8",
+              "accent-soft": "#EFF6FF",
+              confirmed: "#15803D",
+              "confirmed-bg": "#DCFCE7",
+              unclear: "#B45309",
+              "unclear-bg": "#FEF3C7",
+              missing: "#BE123C",
+              "missing-bg": "#FFE4E6",
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
