@@ -262,7 +262,7 @@ export default function ReviewPage() {
           <p className="sr" role="status">{`Review ready: ${counts.confirmed} confirmed, ${counts.unclear} unclear, ${counts.missing} missing.`}</p>
           {data.mode === "fallback" && <p className="banner" role="status">{data.notice}</p>}
           {notice && <p className="warn" role="alert">{notice}</p>}
-          <div className="grid">
+          <div className="review-grid">
             <section aria-labelledby="orig-h" className="panel">
               <h2 id="orig-h">Original request</h2>
               <div className="original" aria-label="Original request with highlighted phrases">

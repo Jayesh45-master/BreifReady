@@ -80,10 +80,19 @@ function summarise(runs: Run[]) {
 
 (async () => {
   const runs: Run[] = [];
+  let rateLimitRetries = 0;
   for (const req of reqs) {
     const t0 = Date.now();
     try {
-      runs.push({ req, res: await runPipeline(req.text), ms: Date.now() - t0 });
+      // Groq's free tier rate-limits (HTTP 429). Pause and retry so the run measures the AI pipeline, not the limit.
+      let res = await runPipeline(req.text);
+      for (let k = 0; k < 4 && res.mode === "fallback" && /HTTP 429/.test(res.notice ?? "") && process.env.GROQ_API_KEY; k++) {
+        rateLimitRetries++;
+        await new Promise((r) => setTimeout(r, Number(process.env.EVAL_RETRY_WAIT_MS ?? 30000)));
+        res = await runPipeline(req.text);
+      }
+      runs.push({ req, res, ms: Date.now() - t0 });
+      await new Promise((r) => setTimeout(r, Number(process.env.EVAL_DELAY_MS ?? 0)));
     } catch (e) {
       runs.push({ req, ms: Date.now() - t0, error: e instanceof Error ? e.message : String(e) });
     }
@@ -101,6 +110,7 @@ function summarise(runs: Run[]) {
   for (const c of [...new Set(reqs.map((r) => r.category))]) byCategory[c] = summarise(runs.filter((r) => r.req.category === c));
 
   const summary = {
+    rateLimitRetries,
     note: process.env.GROQ_API_KEY ? "AI key present: full pipeline" : "No AI key: these numbers are for the rules-only fallback, not the full system",
     dataset: `${reqs.length} requests, ${reqs.filter((r) => r.synthetic).length} synthetic. Dev set is used for tuning; report the held-out numbers.`,
     heldOut: summarise(runs.filter((r) => r.req.split === "held-out")),
