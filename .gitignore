@@ -4,3 +4,6 @@ dist
 .vercel
 eval-results.json
 *.log
+
+.vercel
+.env*
